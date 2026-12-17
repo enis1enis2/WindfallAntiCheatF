@@ -1,6 +1,6 @@
 # Windfall Fabric Anti-Cheat Monitor Report
 
-**Generated:** 2026-12-16 10:59:34 UTC
+**Generated:** 2026-12-17 04:40:20 UTC
 
 ---
 
@@ -77,12 +77,14 @@
 
 ### Grim
 
-**Missing from Windfall Fabric (3 checks):**
+**Missing from Windfall Fabric (4 checks):**
 
 - `movement` **InvalidPlaceFace** → `windfall.movement.invalid place face`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceFace.java`
 - `movement` **InvalidPlaceCursor** → `windfall.movement.invalid place cursor`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceCursor.java`
+- `combat` **FastStab** → `windfall.combat.fast stab`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/combat/FastStab.java`
 - `combat` **InvalidInteractCursor** → `windfall.combat.invalid interact cursor`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/combat/InvalidInteractCursor.java`
   - `scale = (float) packetEntity.getAttributeValue(Attributes.SCALE)`
@@ -336,7 +338,7 @@
 ## Summary
 
 - Windfall Fabric has **55 checks**
-- Found **28 new checks** across competitors that Windfall Fabric doesn't have
+- Found **29 new checks** across competitors that Windfall Fabric doesn't have
 
 ## Recommendations
 

@@ -24,6 +24,18 @@
         ]
       },
       {
+        "name": "fast stab",
+        "raw_name": "FastStab",
+        "category": "combat",
+        "stable_key": "windfall.combat.fast stab",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/FastStab.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPrePredictionPacketReceive"
+        ]
+      },
+      {
         "name": "invalid interact cursor",
         "raw_name": "InvalidInteractCursor",
         "category": "combat",
