@@ -1,6 +1,6 @@
 # Windfall Fabric Anti-Cheat Monitor Report
 
-**Generated:** 2026-12-17 04:40:20 UTC
+**Generated:** 2026-12-18 03:56:37 UTC
 
 ---
 
@@ -77,17 +77,51 @@
 
 ### Grim
 
-**Missing from Windfall Fabric (4 checks):**
+**Missing from Windfall Fabric (21 checks):**
 
+- `packet` **ItemUseSprint** → `windfall.packet.item use sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/ItemUseSprint.java`
+- `packet` **HungerSprint** → `windfall.packet.hunger sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/HungerSprint.java`
+- `packet` **WallSprint** → `windfall.packet.wall sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/WallSprint.java`
+- `movement` **WaterSprint** → `windfall.movement.water sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/WaterSprint.java`
+- `packet` **BlindSprint** → `windfall.packet.blind sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/BlindSprint.java`
+- `packet` **SneakSprint** → `windfall.packet.sneak sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/SneakSprint.java`
+- `packet` **GlidingSprint** → `windfall.packet.gliding sprint`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/sprint/GlidingSprint.java`
 - `movement` **InvalidPlaceFace** → `windfall.movement.invalid place face`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceFace.java`
 - `movement` **InvalidPlaceCursor** → `windfall.movement.invalid place cursor`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceCursor.java`
+- `combat` **MultiInteractTarget** → `windfall.combat.multi interact target`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractTarget.java`
 - `combat` **FastStab** → `windfall.combat.fast stab`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/combat/FastStab.java`
+- `combat` **MultiInteractCursor** → `windfall.combat.multi interact cursor`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractCursor.java`
 - `combat` **InvalidInteractCursor** → `windfall.combat.invalid interact cursor`
   - Source: `common/src/main/java/ac/grim/grimac/checks/impl/combat/InvalidInteractCursor.java`
   - `scale = (float) packetEntity.getAttributeValue(Attributes.SCALE)`
+- `movement` **LevitationElytra** → `windfall.movement.levitation elytra`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/LevitationElytra.java`
+- `movement` **GroundElytra** → `windfall.movement.ground elytra`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/GroundElytra.java`
+- `movement` **FlyingElytra** → `windfall.movement.flying elytra`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/FlyingElytra.java`
+- `movement` **WaterElytra** → `windfall.movement.water elytra`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/WaterElytra.java`
+- `movement` **VehicleElytra** → `windfall.movement.vehicle elytra`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/VehicleElytra.java`
+- `movement` **ElytraInput** → `windfall.movement.elytra input`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraInput.java`
+- `movement` **MissingElytra** → `windfall.movement.missing elytra`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/MissingElytra.java`
+- `movement` **ElytraFrequency** → `windfall.movement.elytra frequency`
+  - Source: `common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraFrequency.java`
 
 **Matched with existing Windfall Fabric checks:**
 
@@ -141,13 +175,6 @@
 - `VehicleE` → `Vehicle A`
 - `VehicleB` → `Vehicle A`
 - `VehicleD` → `Vehicle A`
-- `SprintF` → `Sprint A`
-- `SprintA` → `Sprint A`
-- `SprintE` → `Sprint A`
-- `SprintG` → `Sprint A`
-- `SprintD` → `Sprint A`
-- `SprintB` → `Sprint A`
-- `SprintC` → `Sprint A`
 - `FabricatedPlace` → `InvalidPlace A`
 - `PositionPlace` → `Position Place`
 - `DuplicateRotPlace` → `Rotation Place`
@@ -156,20 +183,10 @@
 - `FarPlace` → `FarPlace A`
 - `AirLiquidPlace` → `Air Liquid Place`
 - `SelfInteract` → `Self Interact A`
-- `MultiInteractA` → `Multi Interact A`
 - `Reach` → `Reach A`
-- `MultiInteractB` → `Multi Interact A`
 - `ExploitB` → `Exploit A`
 - `ExploitA` → `Exploit A`
-- `ElytraH` → `Elytra A`
-- `ElytraD` → `Elytra A`
-- `ElytraG` → `Elytra A`
-- `ElytraE` → `Elytra A`
-- `ElytraF` → `Elytra A`
-- `ElytraI` → `Elytra A`
-- `ElytraC` → `Elytra A`
-- `ElytraA` → `Elytra A`
-- `ElytraB` → `Elytra A`
+- `ElytraAlreadyGliding` → `Elytra A`
 - `WrongBreak` → `Wrong Break`
 - `MultiBreak` → `Multi Break`
 - `FarBreak` → `FarBreak A`
@@ -338,7 +355,7 @@
 ## Summary
 
 - Windfall Fabric has **55 checks**
-- Found **29 new checks** across competitors that Windfall Fabric doesn't have
+- Found **46 new checks** across competitors that Windfall Fabric doesn't have
 
 ## Recommendations
 

@@ -2,6 +2,88 @@
   "Grim": {
     "new_checks": [
       {
+        "name": "item use sprint",
+        "raw_name": "ItemUseSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.item use sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/ItemUseSprint.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "hunger sprint",
+        "raw_name": "HungerSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.hunger sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/HungerSprint.java",
+        "constants": {},
+        "methods": [
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "wall sprint",
+        "raw_name": "WallSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.wall sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/WallSprint.java",
+        "constants": {},
+        "methods": [
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "water sprint",
+        "raw_name": "WaterSprint",
+        "category": "movement",
+        "stable_key": "windfall.movement.water sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/WaterSprint.java",
+        "constants": {},
+        "methods": [
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "blind sprint",
+        "raw_name": "BlindSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.blind sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/BlindSprint.java",
+        "constants": {},
+        "methods": [
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "sneak sprint",
+        "raw_name": "SneakSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.sneak sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/SneakSprint.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "gliding sprint",
+        "raw_name": "GlidingSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.gliding sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/GlidingSprint.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPredictionComplete"
+        ]
+      },
+      {
         "name": "invalid place face",
         "raw_name": "InvalidPlaceFace",
         "category": "movement",
@@ -24,6 +106,19 @@
         ]
       },
       {
+        "name": "multi interact target",
+        "raw_name": "MultiInteractTarget",
+        "category": "combat",
+        "stable_key": "windfall.combat.multi interact target",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractTarget.java",
+        "constants": {},
+        "methods": [
+          "onPacketReceive",
+          "onInteract",
+          "onPredictionComplete"
+        ]
+      },
+      {
         "name": "fast stab",
         "raw_name": "FastStab",
         "category": "combat",
@@ -33,6 +128,18 @@
         "methods": [
           "isApplicable",
           "onPrePredictionPacketReceive"
+        ]
+      },
+      {
+        "name": "multi interact cursor",
+        "raw_name": "MultiInteractCursor",
+        "category": "combat",
+        "stable_key": "windfall.combat.multi interact cursor",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractCursor.java",
+        "constants": {},
+        "methods": [
+          "onPacketReceive",
+          "onPredictionComplete"
         ]
       },
       {
@@ -47,6 +154,110 @@
         "methods": [
           "isApplicable",
           "onPacketReceive"
+        ]
+      },
+      {
+        "name": "levitation elytra",
+        "raw_name": "LevitationElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.levitation elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/LevitationElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "ground elytra",
+        "raw_name": "GroundElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.ground elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/GroundElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "flying elytra",
+        "raw_name": "FlyingElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.flying elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/FlyingElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "water elytra",
+        "raw_name": "WaterElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.water elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/WaterElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "vehicle elytra",
+        "raw_name": "VehicleElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.vehicle elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/VehicleElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "elytra input",
+        "raw_name": "ElytraInput",
+        "category": "movement",
+        "stable_key": "windfall.movement.elytra input",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraInput.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "missing elytra",
+        "raw_name": "MissingElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.missing elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/MissingElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "elytra frequency",
+        "raw_name": "ElytraFrequency",
+        "category": "movement",
+        "stable_key": "windfall.movement.elytra frequency",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraFrequency.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
         ]
       }
     ],
@@ -101,13 +312,6 @@
       "VehicleE": "Vehicle A",
       "VehicleB": "Vehicle A",
       "VehicleD": "Vehicle A",
-      "SprintF": "Sprint A",
-      "SprintA": "Sprint A",
-      "SprintE": "Sprint A",
-      "SprintG": "Sprint A",
-      "SprintD": "Sprint A",
-      "SprintB": "Sprint A",
-      "SprintC": "Sprint A",
       "FabricatedPlace": "InvalidPlace A",
       "PositionPlace": "Position Place",
       "DuplicateRotPlace": "Rotation Place",
@@ -116,20 +320,10 @@
       "FarPlace": "FarPlace A",
       "AirLiquidPlace": "Air Liquid Place",
       "SelfInteract": "Self Interact A",
-      "MultiInteractA": "Multi Interact A",
       "Reach": "Reach A",
-      "MultiInteractB": "Multi Interact A",
       "ExploitB": "Exploit A",
       "ExploitA": "Exploit A",
-      "ElytraH": "Elytra A",
-      "ElytraD": "Elytra A",
-      "ElytraG": "Elytra A",
-      "ElytraE": "Elytra A",
-      "ElytraF": "Elytra A",
-      "ElytraI": "Elytra A",
-      "ElytraC": "Elytra A",
-      "ElytraA": "Elytra A",
-      "ElytraB": "Elytra A",
+      "ElytraAlreadyGliding": "Elytra A",
       "WrongBreak": "Wrong Break",
       "MultiBreak": "Multi Break",
       "FarBreak": "FarBreak A",
