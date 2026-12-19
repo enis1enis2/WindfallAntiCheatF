@@ -2,26 +2,54 @@
   "Grim": {
     "new_checks": [
       {
-        "name": "item use sprint",
-        "raw_name": "ItemUseSprint",
-        "category": "packet",
-        "stable_key": "windfall.packet.item use sprint",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/ItemUseSprint.java",
-        "constants": {},
+        "name": "invalid interact cursor",
+        "raw_name": "InvalidInteractCursor",
+        "category": "combat",
+        "stable_key": "windfall.combat.invalid interact cursor",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/InvalidInteractCursor.java",
+        "constants": {
+          "scale": "(float) packetEntity.getAttributeValue(Attributes.SCALE)"
+        },
         "methods": [
           "isApplicable",
+          "onPacketReceive"
+        ]
+      },
+      {
+        "name": "multi interact cursor",
+        "raw_name": "MultiInteractCursor",
+        "category": "combat",
+        "stable_key": "windfall.combat.multi interact cursor",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractCursor.java",
+        "constants": {},
+        "methods": [
+          "onPacketReceive",
           "onPredictionComplete"
         ]
       },
       {
-        "name": "hunger sprint",
-        "raw_name": "HungerSprint",
-        "category": "packet",
-        "stable_key": "windfall.packet.hunger sprint",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/HungerSprint.java",
+        "name": "multi interact target",
+        "raw_name": "MultiInteractTarget",
+        "category": "combat",
+        "stable_key": "windfall.combat.multi interact target",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractTarget.java",
         "constants": {},
         "methods": [
+          "onPacketReceive",
+          "onInteract",
           "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "fast stab",
+        "raw_name": "FastStab",
+        "category": "combat",
+        "stable_key": "windfall.combat.fast stab",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/FastStab.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPrePredictionPacketReceive"
         ]
       },
       {
@@ -30,29 +58,6 @@
         "category": "packet",
         "stable_key": "windfall.packet.wall sprint",
         "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/WallSprint.java",
-        "constants": {},
-        "methods": [
-          "onPacketReceive",
-          "onPredictionComplete"
-        ]
-      },
-      {
-        "name": "water sprint",
-        "raw_name": "WaterSprint",
-        "category": "movement",
-        "stable_key": "windfall.movement.water sprint",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/WaterSprint.java",
-        "constants": {},
-        "methods": [
-          "onPredictionComplete"
-        ]
-      },
-      {
-        "name": "blind sprint",
-        "raw_name": "BlindSprint",
-        "category": "packet",
-        "stable_key": "windfall.packet.blind sprint",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/BlindSprint.java",
         "constants": {},
         "methods": [
           "onPacketReceive",
@@ -84,113 +89,47 @@
         ]
       },
       {
-        "name": "invalid place face",
-        "raw_name": "InvalidPlaceFace",
-        "category": "movement",
-        "stable_key": "windfall.movement.invalid place face",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceFace.java",
+        "name": "item use sprint",
+        "raw_name": "ItemUseSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.item use sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/ItemUseSprint.java",
         "constants": {},
         "methods": [
-          "onBlockPlace"
-        ]
-      },
-      {
-        "name": "invalid place cursor",
-        "raw_name": "InvalidPlaceCursor",
-        "category": "movement",
-        "stable_key": "windfall.movement.invalid place cursor",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceCursor.java",
-        "constants": {},
-        "methods": [
-          "onBlockPlace"
-        ]
-      },
-      {
-        "name": "multi interact target",
-        "raw_name": "MultiInteractTarget",
-        "category": "combat",
-        "stable_key": "windfall.combat.multi interact target",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractTarget.java",
-        "constants": {},
-        "methods": [
-          "onPacketReceive",
-          "onInteract",
+          "isApplicable",
           "onPredictionComplete"
         ]
       },
       {
-        "name": "fast stab",
-        "raw_name": "FastStab",
-        "category": "combat",
-        "stable_key": "windfall.combat.fast stab",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/FastStab.java",
+        "name": "hunger sprint",
+        "raw_name": "HungerSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.hunger sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/HungerSprint.java",
         "constants": {},
         "methods": [
-          "isApplicable",
-          "onPrePredictionPacketReceive"
-        ]
-      },
-      {
-        "name": "multi interact cursor",
-        "raw_name": "MultiInteractCursor",
-        "category": "combat",
-        "stable_key": "windfall.combat.multi interact cursor",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/MultiInteractCursor.java",
-        "constants": {},
-        "methods": [
-          "onPacketReceive",
           "onPredictionComplete"
         ]
       },
       {
-        "name": "invalid interact cursor",
-        "raw_name": "InvalidInteractCursor",
-        "category": "combat",
-        "stable_key": "windfall.combat.invalid interact cursor",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/combat/InvalidInteractCursor.java",
-        "constants": {
-          "scale": "(float) packetEntity.getAttributeValue(Attributes.SCALE)"
-        },
-        "methods": [
-          "isApplicable",
-          "onPacketReceive"
-        ]
-      },
-      {
-        "name": "levitation elytra",
-        "raw_name": "LevitationElytra",
+        "name": "water sprint",
+        "raw_name": "WaterSprint",
         "category": "movement",
-        "stable_key": "windfall.movement.levitation elytra",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/LevitationElytra.java",
+        "stable_key": "windfall.movement.water sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/WaterSprint.java",
         "constants": {},
         "methods": [
-          "isApplicable",
-          "onPacketReceive",
           "onPredictionComplete"
         ]
       },
       {
-        "name": "ground elytra",
-        "raw_name": "GroundElytra",
-        "category": "movement",
-        "stable_key": "windfall.movement.ground elytra",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/GroundElytra.java",
+        "name": "blind sprint",
+        "raw_name": "BlindSprint",
+        "category": "packet",
+        "stable_key": "windfall.packet.blind sprint",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/sprint/BlindSprint.java",
         "constants": {},
         "methods": [
-          "isApplicable",
-          "onPacketReceive",
-          "onPredictionComplete"
-        ]
-      },
-      {
-        "name": "flying elytra",
-        "raw_name": "FlyingElytra",
-        "category": "movement",
-        "stable_key": "windfall.movement.flying elytra",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/FlyingElytra.java",
-        "constants": {},
-        "methods": [
-          "isApplicable",
           "onPacketReceive",
           "onPredictionComplete"
         ]
@@ -222,11 +161,50 @@
         ]
       },
       {
-        "name": "elytra input",
-        "raw_name": "ElytraInput",
+        "name": "levitation elytra",
+        "raw_name": "LevitationElytra",
         "category": "movement",
-        "stable_key": "windfall.movement.elytra input",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraInput.java",
+        "stable_key": "windfall.movement.levitation elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/LevitationElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "flying elytra",
+        "raw_name": "FlyingElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.flying elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/FlyingElytra.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "elytra frequency",
+        "raw_name": "ElytraFrequency",
+        "category": "movement",
+        "stable_key": "windfall.movement.elytra frequency",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraFrequency.java",
+        "constants": {},
+        "methods": [
+          "isApplicable",
+          "onPacketReceive",
+          "onPredictionComplete"
+        ]
+      },
+      {
+        "name": "ground elytra",
+        "raw_name": "GroundElytra",
+        "category": "movement",
+        "stable_key": "windfall.movement.ground elytra",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/GroundElytra.java",
         "constants": {},
         "methods": [
           "isApplicable",
@@ -248,111 +226,139 @@
         ]
       },
       {
-        "name": "elytra frequency",
-        "raw_name": "ElytraFrequency",
+        "name": "elytra input",
+        "raw_name": "ElytraInput",
         "category": "movement",
-        "stable_key": "windfall.movement.elytra frequency",
-        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraFrequency.java",
+        "stable_key": "windfall.movement.elytra input",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/elytra/ElytraInput.java",
         "constants": {},
         "methods": [
           "isApplicable",
           "onPacketReceive",
           "onPredictionComplete"
         ]
+      },
+      {
+        "name": "invalid place cursor",
+        "raw_name": "InvalidPlaceCursor",
+        "category": "movement",
+        "stable_key": "windfall.movement.invalid place cursor",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceCursor.java",
+        "constants": {},
+        "methods": [
+          "onBlockPlace"
+        ]
+      },
+      {
+        "name": "invalid place face",
+        "raw_name": "InvalidPlaceFace",
+        "category": "movement",
+        "stable_key": "windfall.movement.invalid place face",
+        "file_path": "common/src/main/java/ac/grim/grimac/checks/impl/scaffolding/InvalidPlaceFace.java",
+        "constants": {},
+        "methods": [
+          "onBlockPlace"
+        ]
       }
     ],
     "existing_matches": {
-      "CrashC": "Crash A",
-      "CrashF": "Crash A",
-      "CrashB": "Crash A",
-      "CrashG": "Crash A",
-      "CrashH": "Crash A",
-      "CrashI": "Crash A",
-      "CrashD": "Crash A",
-      "CrashA": "Crash A",
-      "CrashE": "Crash A",
-      "GroundSpoof": "Ground Spoof A",
-      "Phase": "Phase A",
-      "ClientBrand": "Client Brand A",
-      "Post": "No Swing A",
-      "PacketOrderP": "Packet Order A",
-      "PacketOrderM": "Packet Order A",
-      "PacketOrderN": "Packet Order A",
-      "PacketOrderL": "Packet Order A",
-      "PacketOrderA": "Packet Order A",
-      "PacketOrderB": "Packet Order A",
-      "PacketOrderH": "Packet Order A",
-      "PacketOrderG": "Packet Order A",
-      "PacketOrderI": "Packet Order A",
-      "PacketOrderO": "Packet Order A",
-      "PacketOrderK": "Packet Order A",
-      "PacketOrderJ": "Packet Order A",
-      "PacketOrderC": "Packet Order A",
-      "PacketOrderF": "Packet Order A",
-      "PacketOrderD": "Packet Order A",
-      "PacketOrderE": "Packet Order A",
-      "NegativeTimer": "Timer A",
-      "Timer": "Timer A",
-      "TickTimer": "Timer A",
-      "VehicleTimer": "Timer A",
-      "TimerLimit": "Timer A",
-      "NoSlow": "NoSlow A",
-      "Baritone": "Baritone A",
-      "NoFall": "NoFall A",
-      "MultiActionsC": "Multi Interact A",
-      "MultiActionsE": "Multi Interact A",
-      "MultiActionsF": "Multi Interact A",
-      "MultiActionsA": "Multi Interact A",
-      "MultiActionsD": "Multi Interact A",
-      "MultiActionsG": "Multi Interact A",
-      "MultiActionsB": "Multi Interact A",
-      "FlightA": "Flight A",
-      "VehicleF": "Vehicle A",
-      "VehicleA": "Vehicle A",
-      "VehicleE": "Vehicle A",
-      "VehicleB": "Vehicle A",
-      "VehicleD": "Vehicle A",
-      "FabricatedPlace": "InvalidPlace A",
-      "PositionPlace": "Position Place",
-      "DuplicateRotPlace": "Rotation Place",
-      "MultiPlace": "Multi Place",
-      "RotationPlace": "Rotation Place",
-      "FarPlace": "FarPlace A",
-      "AirLiquidPlace": "Air Liquid Place",
       "SelfInteract": "Self Interact A",
       "Reach": "Reach A",
-      "ExploitB": "Exploit A",
+      "MultiActionsB": "Multi Interact A",
+      "MultiActionsA": "Multi Interact A",
+      "MultiActionsC": "Multi Interact A",
+      "MultiActionsD": "Multi Interact A",
+      "MultiActionsE": "Multi Interact A",
+      "MultiActionsF": "Multi Interact A",
+      "MultiActionsG": "Multi Interact A",
+      "Baritone": "Baritone A",
+      "PacketOrderD": "Packet Order A",
+      "PacketOrderN": "Packet Order A",
+      "PacketOrderJ": "Packet Order A",
+      "PacketOrderG": "Packet Order A",
+      "PacketOrderM": "Packet Order A",
+      "PacketOrderE": "Packet Order A",
+      "PacketOrderI": "Packet Order A",
+      "PacketOrderF": "Packet Order A",
+      "PacketOrderK": "Packet Order A",
+      "PacketOrderL": "Packet Order A",
+      "PacketOrderC": "Packet Order A",
+      "PacketOrderO": "Packet Order A",
+      "PacketOrderH": "Packet Order A",
+      "PacketOrderB": "Packet Order A",
+      "PacketOrderP": "Packet Order A",
+      "PacketOrderA": "Packet Order A",
       "ExploitA": "Exploit A",
-      "ElytraAlreadyGliding": "Elytra A",
+      "ExploitB": "Exploit A",
       "WrongBreak": "Wrong Break",
-      "MultiBreak": "Multi Break",
-      "FarBreak": "FarBreak A",
+      "PositionBreakB": "Position Break",
       "RotationBreak": "Rotation Break A",
+      "FastBreak": "FastBreak A",
+      "FarBreak": "FarBreak A",
+      "NoSwingBreak": "No Swing A",
+      "MultiBreak": "Multi Break",
+      "PositionBreakA": "Position Break",
       "AirLiquidBreak": "Air Liquid Break",
       "InvalidBreak": "InvalidBreak A",
-      "FastBreak": "FastBreak A",
-      "NoSwingBreak": "No Swing A",
-      "PositionBreakA": "Position Break",
-      "PositionBreakB": "Position Break",
+      "FlightA": "Flight A",
+      "CrashF": "Crash A",
+      "CrashB": "Crash A",
+      "CrashD": "Crash A",
+      "CrashH": "Crash A",
+      "CrashC": "Crash A",
+      "CrashE": "Crash A",
+      "CrashG": "Crash A",
+      "CrashI": "Crash A",
+      "CrashA": "Crash A",
+      "VehicleA": "Vehicle A",
+      "VehicleE": "Vehicle A",
+      "VehicleF": "Vehicle A",
+      "VehicleD": "Vehicle A",
+      "VehicleB": "Vehicle A",
+      "Phase": "Phase A",
+      "GroundSpoof": "Ground Spoof A",
       "AimDuplicateLook": "Aim A",
       "AimModulo360": "Aim A",
+      "NoFall": "NoFall A",
+      "Post": "No Swing A",
+      "ClientBrand": "Client Brand A",
       "ChatC": "Chat A",
-      "ChatA": "Chat A",
       "ChatD": "Chat A",
-      "ChatB": "Chat A"
+      "ChatB": "Chat A",
+      "ChatA": "Chat A",
+      "ElytraAlreadyGliding": "Elytra A",
+      "AirLiquidPlace": "Air Liquid Place",
+      "MultiPlace": "Multi Place",
+      "FabricatedPlace": "InvalidPlace A",
+      "FarPlace": "FarPlace A",
+      "PositionPlace": "Position Place",
+      "RotationPlace": "Rotation Place",
+      "DuplicateRotPlace": "Rotation Place",
+      "VehicleTimer": "Timer A",
+      "NegativeTimer": "Timer A",
+      "Timer": "Timer A",
+      "TimerLimit": "Timer A",
+      "TickTimer": "Timer A",
+      "NoSlow": "NoSlow A"
     }
   },
   "TruthfulAC": {
     "new_checks": [
       {
-        "name": "bfly a",
-        "raw_name": "BFlyA",
-        "category": "movement",
-        "stable_key": "windfall.movement.bfly a",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/bedrock/BFlyA.java",
-        "constants": {},
+        "name": "lag c",
+        "raw_name": "LagC",
+        "category": "combat",
+        "stable_key": "windfall.combat.lag c",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/combat/lag/LagC.java",
+        "constants": {
+          "MIN_SAMPLES": "20",
+          "MIN_CORRELATION": "0.85D",
+          "PING_BIN_COUNT": "4",
+          "MIN_PING_SPREAD_MS": "60L"
+        },
         "methods": [
-          "handleRelMove",
+          "handlePacketPlayerReceive",
+          "evaluate",
           "onQuit"
         ]
       },
@@ -377,24 +383,6 @@
         ]
       },
       {
-        "name": "lag c",
-        "raw_name": "LagC",
-        "category": "combat",
-        "stable_key": "windfall.combat.lag c",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/combat/lag/LagC.java",
-        "constants": {
-          "MIN_SAMPLES": "20",
-          "MIN_CORRELATION": "0.85D",
-          "PING_BIN_COUNT": "4",
-          "MIN_PING_SPREAD_MS": "60L"
-        },
-        "methods": [
-          "handlePacketPlayerReceive",
-          "evaluate",
-          "onQuit"
-        ]
-      },
-      {
         "name": "lag b",
         "raw_name": "LagB",
         "category": "combat",
@@ -412,153 +400,11 @@
         ]
       },
       {
-        "name": "bad packet6",
-        "raw_name": "BadPacket6",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet6",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacket6.java",
-        "constants": {},
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet y",
-        "raw_name": "BadPacketY",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet y",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketY.java",
-        "constants": {},
-        "methods": [
-          "handleRelMove",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet8",
-        "raw_name": "BadPacket8",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet8",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacket8.java",
-        "constants": {
-          "MAX_DIG_DIST": "6.0D"
-        },
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet b",
-        "raw_name": "BadPacketB",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet b",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketB.java",
-        "constants": {
-          "MAX_FLYING_STREAK": "20"
-        },
-        "methods": [
-          "handleRelMove",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet l",
-        "raw_name": "BadPacketL",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet l",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketL.java",
-        "constants": {},
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet o",
-        "raw_name": "BadPacketO",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet o",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketO.java",
-        "constants": {},
-        "methods": [
-          "rejectsPackets",
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet m",
-        "raw_name": "BadPacketM",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet m",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketM.java",
-        "constants": {
-          "POST_WINDOW_MS": "55L"
-        },
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet q",
-        "raw_name": "BadPacketQ",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet q",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketQ.java",
-        "constants": {},
-        "methods": [
-          "rejectsPackets",
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet r",
-        "raw_name": "BadPacketR",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet r",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketR.java",
-        "constants": {
-          "POST_WINDOW_MS": "55L"
-        },
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet5",
-        "raw_name": "BadPacket5",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet5",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacket5.java",
-        "constants": {},
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
         "name": "bad packet v",
         "raw_name": "BadPacketV",
         "category": "packet",
         "stable_key": "windfall.packet.bad packet v",
         "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketV.java",
-        "constants": {},
-        "methods": [
-          "handlePacketPlayerReceive",
-          "onQuit"
-        ]
-      },
-      {
-        "name": "bad packet u",
-        "raw_name": "BadPacketU",
-        "category": "packet",
-        "stable_key": "windfall.packet.bad packet u",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketU.java",
         "constants": {},
         "methods": [
           "handlePacketPlayerReceive",
@@ -580,6 +426,31 @@
         ]
       },
       {
+        "name": "bad packet u",
+        "raw_name": "BadPacketU",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet u",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketU.java",
+        "constants": {},
+        "methods": [
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet q",
+        "raw_name": "BadPacketQ",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet q",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketQ.java",
+        "constants": {},
+        "methods": [
+          "rejectsPackets",
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
         "name": "bad packet z",
         "raw_name": "BadPacketZ",
         "category": "packet",
@@ -588,6 +459,72 @@
         "constants": {},
         "methods": [
           "rejectsPackets",
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet f",
+        "raw_name": "BadPacketF",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet f",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketF.java",
+        "constants": {},
+        "methods": [
+          "handleRelMove",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet l",
+        "raw_name": "BadPacketL",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet l",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketL.java",
+        "constants": {},
+        "methods": [
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet r",
+        "raw_name": "BadPacketR",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet r",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketR.java",
+        "constants": {
+          "POST_WINDOW_MS": "55L"
+        },
+        "methods": [
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet n",
+        "raw_name": "BadPacketN",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet n",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketN.java",
+        "constants": {
+          "POST_WINDOW_MS": "55L"
+        },
+        "methods": [
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet8",
+        "raw_name": "BadPacket8",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet8",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacket8.java",
+        "constants": {
+          "MAX_DIG_DIST": "6.0D"
+        },
+        "methods": [
           "handlePacketPlayerReceive",
           "onQuit"
         ]
@@ -610,23 +547,50 @@
         ]
       },
       {
-        "name": "bad packet f",
-        "raw_name": "BadPacketF",
+        "name": "bad packet o",
+        "raw_name": "BadPacketO",
         "category": "packet",
-        "stable_key": "windfall.packet.bad packet f",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketF.java",
+        "stable_key": "windfall.packet.bad packet o",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketO.java",
         "constants": {},
+        "methods": [
+          "rejectsPackets",
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet5",
+        "raw_name": "BadPacket5",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet5",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacket5.java",
+        "constants": {},
+        "methods": [
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet b",
+        "raw_name": "BadPacketB",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet b",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketB.java",
+        "constants": {
+          "MAX_FLYING_STREAK": "20"
+        },
         "methods": [
           "handleRelMove",
           "onQuit"
         ]
       },
       {
-        "name": "bad packet n",
-        "raw_name": "BadPacketN",
+        "name": "bad packet m",
+        "raw_name": "BadPacketM",
         "category": "packet",
-        "stable_key": "windfall.packet.bad packet n",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketN.java",
+        "stable_key": "windfall.packet.bad packet m",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketM.java",
         "constants": {
           "POST_WINDOW_MS": "55L"
         },
@@ -636,29 +600,36 @@
         ]
       },
       {
-        "name": "scaffold reach",
-        "raw_name": "ScaffoldReach",
+        "name": "bad packet y",
+        "raw_name": "BadPacketY",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet y",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacketY.java",
+        "constants": {},
+        "methods": [
+          "handleRelMove",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bad packet6",
+        "raw_name": "BadPacket6",
+        "category": "packet",
+        "stable_key": "windfall.packet.bad packet6",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/packet/badpacket/BadPacket6.java",
+        "constants": {},
+        "methods": [
+          "handlePacketPlayerReceive",
+          "onQuit"
+        ]
+      },
+      {
+        "name": "bfly a",
+        "raw_name": "BFlyA",
         "category": "movement",
-        "stable_key": "windfall.movement.scaffold reach",
-        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/world/scaffold/ScaffoldReach.java",
-        "constants": {
-          "JITTER": "0.25D",
-          "FLAG_BUFFER": "4.0D",
-          "faceX": "clicked.getX() + 0.5D + face.getModX() * 0.5D",
-          "faceY": "clicked.getY() + 0.5D + face.getModY() * 0.5D",
-          "faceZ": "clicked.getZ() + 0.5D + face.getModZ() * 0.5D",
-          "eyeX": "data.getX()",
-          "eyeY": "data.getY() + data.getEyeHeightScaled()",
-          "eyeZ": "data.getZ()",
-          "dx": "faceX - eyeX",
-          "dy": "faceY - eyeY",
-          "dz": "faceZ - eyeZ",
-          "bdx": "faceX - (eyeX - data.getDeltaX())",
-          "bdy": "faceY - (eyeY - data.getDeltaY())",
-          "bdz": "faceZ - (eyeZ - data.getDeltaZ())",
-          "backDist": "Math.sqrt(bdx * bdx + bdy * bdy + bdz * bdz)",
-          "max": "Truthful.getInstance().getVersionManager().getAdapter()\n                .getBlockInteractionRange(player) + JITTER"
-        },
+        "stable_key": "windfall.movement.bfly a",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/bedrock/BFlyA.java",
+        "constants": {},
         "methods": [
           "handleRelMove",
           "onQuit"
@@ -716,6 +687,35 @@
         ]
       },
       {
+        "name": "scaffold reach",
+        "raw_name": "ScaffoldReach",
+        "category": "movement",
+        "stable_key": "windfall.movement.scaffold reach",
+        "file_path": "src/main/java/ret/tawny/truthful/checks/impl/world/scaffold/ScaffoldReach.java",
+        "constants": {
+          "JITTER": "0.25D",
+          "FLAG_BUFFER": "4.0D",
+          "faceX": "clicked.getX() + 0.5D + face.getModX() * 0.5D",
+          "faceY": "clicked.getY() + 0.5D + face.getModY() * 0.5D",
+          "faceZ": "clicked.getZ() + 0.5D + face.getModZ() * 0.5D",
+          "eyeX": "data.getX()",
+          "eyeY": "data.getY() + data.getEyeHeightScaled()",
+          "eyeZ": "data.getZ()",
+          "dx": "faceX - eyeX",
+          "dy": "faceY - eyeY",
+          "dz": "faceZ - eyeZ",
+          "bdx": "faceX - (eyeX - data.getDeltaX())",
+          "bdy": "faceY - (eyeY - data.getDeltaY())",
+          "bdz": "faceZ - (eyeZ - data.getDeltaZ())",
+          "backDist": "Math.sqrt(bdx * bdx + bdy * bdy + bdz * bdz)",
+          "max": "Truthful.getInstance().getVersionManager().getAdapter()\n                .getBlockInteractionRange(player) + JITTER"
+        },
+        "methods": [
+          "handleRelMove",
+          "onQuit"
+        ]
+      },
+      {
         "name": "scaffold rotation",
         "raw_name": "ScaffoldRotation",
         "category": "movement",
@@ -756,64 +756,64 @@
       }
     ],
     "existing_matches": {
-      "MovementCheckSupport": "Phase A",
-      "BaritoneB": "Baritone A",
-      "BaritoneC": "Baritone A",
-      "BaritoneA": "Baritone A",
-      "Simulation": "Simulation A",
-      "VelocityB": "Velocity A",
-      "VelocityD": "Velocity A",
-      "VelocityC": "Velocity A",
-      "VelocityA": "Velocity A",
-      "GroundSpoofG": "Ground Spoof A",
-      "GroundSpoofC": "Ground Spoof A",
-      "GroundSpoofE": "Ground Spoof A",
-      "GroundSpoofD": "Ground Spoof A",
-      "GroundSpoofB": "Ground Spoof A",
-      "GroundSpoofF": "Ground Spoof A",
-      "InventoryA": "Inventory A",
-      "BSpeedA": "Speed A",
-      "BReachA": "Reach A",
-      "ReachA": "Reach A",
       "CrystalAuraA": "Kill Aura A",
-      "HitboxA": "Hitboxes A",
       "AnchorAuraA": "Kill Aura A",
-      "KillAuraC": "Kill Aura A",
-      "KillAuraD": "Kill Aura A",
-      "KillAuraG": "Kill Aura A",
-      "KillAuraF": "Kill Aura A",
       "KillAuraH": "Kill Aura A",
+      "KillAuraC": "Kill Aura A",
       "KillAuraB": "Kill Aura A",
+      "KillAuraD": "Kill Aura A",
+      "KillAuraF": "Kill Aura A",
+      "KillAuraG": "Kill Aura A",
       "KillAuraE": "Kill Aura A",
-      "AutoClickerE": "Autoclicker A",
-      "AutoClickerD": "Autoclicker A",
+      "HitboxA": "Hitboxes A",
       "AutoClickerC": "Autoclicker A",
+      "AutoClickerE": "Autoclicker A",
       "AutoClickerA": "Autoclicker A",
+      "AutoClickerD": "Autoclicker A",
       "AutoClickerB": "Autoclicker A",
-      "AimC": "Aim A",
-      "AimA": "Aim A",
       "AimB": "Aim A",
-      "BadPacketD": "Bad Packets A",
-      "BadPacketA": "Bad Packets A",
-      "BadPacketH": "Bad Packets A",
-      "BadPacketG": "Bad Packets A",
-      "BadPacketK": "Bad Packets A",
-      "BadPacketE": "Bad Packets A",
-      "BadPacketJ": "Bad Packets A",
-      "BadPacketI": "Bad Packets A",
-      "TimerA": "Timer A",
-      "InvalidA": "InvalidPlace A",
+      "AimA": "Aim A",
+      "AimC": "Aim A",
+      "ReachA": "Reach A",
+      "RaycastA": "Reach A",
       "SprintA": "Sprint A",
       "SprintB": "Sprint A",
-      "PacketOrderA": "Packet Order A",
-      "PacketOrderB": "Packet Order A",
-      "PacketOrderC": "Packet Order A",
+      "BadPacketK": "Bad Packets A",
+      "BadPacketA": "Bad Packets A",
+      "BadPacketH": "Bad Packets A",
+      "BadPacketE": "Bad Packets A",
+      "BadPacketG": "Bad Packets A",
+      "BadPacketI": "Bad Packets A",
+      "BadPacketD": "Bad Packets A",
+      "BadPacketJ": "Bad Packets A",
       "PacketOrderD": "Packet Order A",
       "PacketOrderE": "Packet Order A",
+      "PacketOrderC": "Packet Order A",
+      "PacketOrderB": "Packet Order A",
+      "PacketOrderA": "Packet Order A",
+      "InvalidA": "InvalidPlace A",
       "CrasherA": "Crash A",
-      "RaycastA": "Reach A",
+      "TimerA": "Timer A",
+      "BReachA": "Reach A",
+      "BSpeedA": "Speed A",
+      "PhaseA": "Phase A",
       "FastBreakA": "FastBreak A",
-      "PhaseA": "Phase A"
+      "MovementCheckSupport": "Phase A",
+      "BaritoneC": "Baritone A",
+      "BaritoneA": "Baritone A",
+      "BaritoneB": "Baritone A",
+      "VelocityC": "Velocity A",
+      "VelocityA": "Velocity A",
+      "VelocityD": "Velocity A",
+      "VelocityB": "Velocity A",
+      "GroundSpoofE": "Ground Spoof A",
+      "GroundSpoofC": "Ground Spoof A",
+      "GroundSpoofG": "Ground Spoof A",
+      "GroundSpoofB": "Ground Spoof A",
+      "GroundSpoofF": "Ground Spoof A",
+      "GroundSpoofD": "Ground Spoof A",
+      "InventoryA": "Inventory A",
+      "Simulation": "Simulation A"
     }
   }
 }
